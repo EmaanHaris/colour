@@ -1,3 +1,4 @@
+import 'package:colour/custom_widgets.dart/custom_container.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -26,13 +27,9 @@ class ColorIt extends StatefulWidget {
 
 class _ColorItState extends State<ColorIt> {
   List<Color> colors=[Colors.red,Colors.yellow,Colors.orange,Colors.green,Colors.lightBlue];
-  
-  //Color red=Colors.red;
+  //[square's color,circle's color,star's color];
+  List<Color?> shapeColor = [null, null, null];
   Color? dropDownValue;
-  Color? squareColor;
-  Color? circleColor;
-  Color? starColor;
-  Color? eraserColor=Colors.white;
   Color? selectedColor;
   
   @override
@@ -55,30 +52,30 @@ class _ColorItState extends State<ColorIt> {
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: Colors.blue),
                   ),
-                                  child: DropdownButton(
-                    focusColor: Colors.grey,
-                    //dropdownColor: Colors.,
-                    borderRadius: BorderRadius.circular(12),
-                    elevation: 5,
-                    value: dropDownValue,
-                    //style: TextStyle(color: Colors.black),
-                    items:  [DropdownMenuItem<Color>(child:Text('Red'),value: colors[0], ),
-                            DropdownMenuItem<Color>(child:Text('Yellow'),value: colors[1], ),
-                            DropdownMenuItem<Color>(child:Text('Orange'),value: colors[2], ),
-                            DropdownMenuItem<Color>(child:Text('Green'),value: colors[3], ),
-                            DropdownMenuItem<Color>(child:Text('Blue'),value: colors[4]) 
-                            ],
-                    onChanged: (Color? value) {
-                                  setState(() {
-                                    dropDownValue=value;
-                                    selectedColor=value;
-                                  });
-                                },
-                     icon: Icon(Icons.arrow_drop_down),),
+                    child: DropdownButton(
+                            focusColor: Colors.grey,
+                            //dropdownColor: Colors.,
+                            borderRadius: BorderRadius.circular(12),
+                            elevation: 5,
+                            value: dropDownValue,
+                            //style: TextStyle(color: Colors.black),
+                            items:  [DropdownMenuItem<Color>(child:Text('Red'),value: colors[0], ),
+                                    DropdownMenuItem<Color>(child:Text('Yellow'),value: colors[1], ),
+                                    DropdownMenuItem<Color>(child:Text('Orange'),value: colors[2], ),
+                                    DropdownMenuItem<Color>(child:Text('Green'),value: colors[3], ),
+                                    DropdownMenuItem<Color>(child:Text('Blue'),value: colors[4]) 
+                                    ],
+                            onChanged: (Color? value) {
+                                          setState(() {
+                                            dropDownValue=value;
+                                            selectedColor=value;
+                                          });
+                                        },
+                            icon: Icon(Icons.arrow_drop_down),
+                          ),
                 ),
                 ElevatedButton.icon(onPressed: (){
-                  //eraserColor=Colors.white;
-                  selectedColor=eraserColor;
+                  selectedColor=Colors.white;
                   //print("white color selected");
                 }, label: Text('ERASE',style: TextStyle(),),icon: Icon(Icons.delete),),
                 
@@ -89,52 +86,37 @@ class _ColorItState extends State<ColorIt> {
               onTap: () {
                 setState(() {
                   //containerColor=dropDownValue;
-                  selectedColor==Colors.white?squareColor=selectedColor:squareColor=selectedColor;
+                  selectedColor==Colors.white?shapeColor[0]=selectedColor!:shapeColor[0]=selectedColor!;
                 });
               },
-              child: Container(
-                height: 200,
-                width: 200,
-                decoration: BoxDecoration(
-                  color: squareColor,
-                  border: Border.all(color: Colors.black,width: 6)
-                ),
-              ),
+              child: CustomContainer(height: 200, width: 200,decoration: BoxDecoration(color: shapeColor[0],
+                                                                                        border: Border.all(color: Colors.black,width: 6)
+                                                                                      ),),
             ),
             SizedBox(height: 18,),
             GestureDetector(
               onTap: () {
                 setState(() {
                   //containerColor=dropDownValue;
-                  selectedColor==Colors.white?circleColor=selectedColor:circleColor=selectedColor;
+                  selectedColor==Colors.white?shapeColor[1]=selectedColor:shapeColor[1]=selectedColor;
                 });
               },
-              child: Container(
-                height: 200,
-                width: 200,
-                decoration: BoxDecoration(
-                  color: circleColor,
-                   shape: BoxShape.circle,
-                  border: Border.all(color: Colors.black,width: 6)
-                ),
-              ),
+              child: CustomContainer(height: 200, width: 200,decoration: BoxDecoration(color: shapeColor[1],
+                                                                                        shape:BoxShape.circle ,
+                                                                                        border: Border.all(color: Colors.black,width: 6)
+                                                                                      ),),
             ),
             SizedBox(height: 18,),
             GestureDetector(
               onTap: () {
                 setState(() {
                   //containerColor=dropDownValue;
-                  selectedColor==Colors.white?starColor=selectedColor:starColor=selectedColor;
+                  selectedColor==Colors.white?shapeColor[2]=selectedColor:shapeColor[2]=selectedColor;
                 });
               },
-              child: Container(
-                width: 200,
-                height: 200,
-                decoration: ShapeDecoration(
-                  color: starColor,
-                  shape: StarBorder(points: 5, innerRadiusRatio: 0.4,side: BorderSide(color: Colors.black,width: 6))
-                ),
-              ),
+              child: CustomContainer(height: 200, width: 200, decoration:ShapeDecoration(color: shapeColor[2],
+                                                                                          shape: StarBorder(points: 5, innerRadiusRatio: 0.4,side: BorderSide(color: Colors.black,width: 6))
+                                                                                        ), )
             )
           ],
         ),
