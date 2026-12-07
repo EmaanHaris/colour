@@ -43,41 +43,66 @@ class _ColorItState extends State<ColorIt> {
         child: Column(
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              //mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade200,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.blue),
+                Expanded(
+                  child: Container(
+                    height: 45,
+                    padding: EdgeInsets.symmetric(horizontal: 12),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.grey.shade300),
+                      boxShadow: [BoxShadow(
+                        color: Colors.black12,
+                        blurRadius: 5,
+                        offset: Offset(0, 2),
+                      )]
+                    ),
+                      child: DropdownButton(
+                        isExpanded: true,
+                              underline: SizedBox(),
+                              focusColor: Colors.grey,
+                              borderRadius: BorderRadius.circular(12),
+                              elevation: 4,
+                              value: dropDownValue,
+                              items:  [DropdownMenuItem<Color>(child:Text('Red'),value: colors[0], ),
+                                      DropdownMenuItem<Color>(child:Text('Yellow'),value: colors[1], ),
+                                      DropdownMenuItem<Color>(child:Text('Orange'),value: colors[2], ),
+                                      DropdownMenuItem<Color>(child:Text('Green'),value: colors[3], ),
+                                      DropdownMenuItem<Color>(child:Text('Blue'),value: colors[4]) 
+                                      ],
+                              onChanged: (Color? value) {
+                                            setState(() {
+                                              dropDownValue=value;
+                                              selectedColor=value;
+                                            });
+                                          },
+                              icon: Icon(Icons.keyboard_arrow_down, color: Colors.blueGrey,size: 30,),
+                            ),
                   ),
-                    child: DropdownButton(
-                            focusColor: Colors.grey,
-                            //dropdownColor: Colors.,
-                            borderRadius: BorderRadius.circular(12),
-                            elevation: 5,
-                            value: dropDownValue,
-                            //style: TextStyle(color: Colors.black),
-                            items:  [DropdownMenuItem<Color>(child:Text('Red'),value: colors[0], ),
-                                    DropdownMenuItem<Color>(child:Text('Yellow'),value: colors[1], ),
-                                    DropdownMenuItem<Color>(child:Text('Orange'),value: colors[2], ),
-                                    DropdownMenuItem<Color>(child:Text('Green'),value: colors[3], ),
-                                    DropdownMenuItem<Color>(child:Text('Blue'),value: colors[4]) 
-                                    ],
-                            onChanged: (Color? value) {
-                                          setState(() {
-                                            dropDownValue=value;
-                                            selectedColor=value;
-                                          });
-                                        },
-                            icon: Icon(Icons.arrow_drop_down),
-                          ),
                 ),
-                ElevatedButton.icon(onPressed: (){
-                  selectedColor=Colors.white;
-                  //print("white color selected");
-                }, label: Text('ERASE',style: TextStyle(),),icon: Icon(Icons.delete),),
+                SizedBox(width: 10,),
+                Expanded(
+                  child: ElevatedButton.icon(onPressed: (){
+                    selectedColor=Colors.white;
+                    //print("white color selected");
+                  }, 
+                  label: Text('ERASE',style: TextStyle(fontWeight: FontWeight.w600,fontSize: 14,),),
+                  icon: Icon(Icons.delete,size:19),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Color(0xFFFCECEC),
+                    foregroundColor: Color(0xFFD9534F),
+                    elevation: 0,
+                    padding: EdgeInsets.symmetric(horizontal: 16,vertical: 12,),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  
+                  )
+                  ),
+                ),  
+
                 
               ]
             ),
